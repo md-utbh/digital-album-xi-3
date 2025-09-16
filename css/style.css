@@ -1,0 +1,361 @@
+/* Import Font */
+:root {
+  /* --- DARK THEME (DEFAULT) --- */
+  --bs-body-bg: #121212;
+  --bs-body-color: #e0e0e0;
+  --bs-tertiary-bg: #1e1e1e;
+  --toggle-bg: #f3f3f3;
+  --card-bg: #2a2a2a;
+  --navbar-bg: rgba(20, 20, 20, 0.85);
+  --border-color: #444;
+  --box-shadow: 0 4px 24px rgba(193, 148, 255, 0.7);
+}
+
+body.light-theme {
+  /* --- LIGHT THEME --- */
+  --bs-body-bg: #f8f9fa;
+  --bs-body-color: #212529;
+  --bs-tertiary-bg: #ffffff;
+  --toggle-bg: #1c1c1c;
+  --card-bg: #ffffff;
+  --navbar-bg: rgba(255, 255, 255, 0.85);
+  --border-color: #dee2e6;
+  --box-shadow: 0 4px 24px rgba(106, 0, 255, 0.55);
+}
+
+/* General Styling */
+body {
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+}
+
+/* 0. Custom Scroll & Progress Bar */
+#scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 5px;
+  background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+  width: 0%;
+  z-index: 9999;
+  transition: width 0.1s;
+}
+
+/* Theme and Languange Toggle */
+#theme-toggle,
+#lang-toggle {
+  padding: 0.5rem 1.25rem 0.5rem 1.25rem;
+  color: var(--bs-body-color);
+  border-radius: 15px;
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+#theme-toggle:hover,
+#lang-toggle:hover {
+  color: var(--bs-body-bg);
+  background-color: var(--toggle-bg);
+}
+
+/* Styling untuk Pesan Siswa & Tombol Read More */
+.member-card {
+  position: relative;
+  padding-bottom: 40px; /* Ruang untuk tombol Read More */
+}
+
+.member-card .student-quote {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--bs-secondary-color);
+  margin-top: 8px;
+  padding: 0 14px;
+}
+
+.member-card .short-text {
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.member-card .read-more-btn {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--bs-primary);
+  text-decoration: none;
+  font-style: normal;
+  display: block;
+  margin-top: 5px;
+}
+
+.member-card .read-more-btn:hover {
+  text-decoration: underline;
+}
+
+.read-more-a {
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--bs-primary);
+  text-decoration: none;
+  font-style: normal;
+  display: block;
+  margin-top: 5px;
+}
+
+.read-more-a:hover {
+  text-decoration: underline;
+}
+
+/* Transisi untuk tombol Load More saat menghilang */
+#load-more-btn.hiding {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.custom-utbah-card {
+  border: 2px solid #ff9800;
+  background: linear-gradient(180deg, #f4e7ff 60%, #d8b2ff 100%);
+  box-shadow: var(--box-shadow);
+  color: #000;
+}
+
+.custom-utbah-card .student-quote {
+  font-weight: 500;
+  color: #1e1e1e;
+  padding: 0 8%;
+}
+
+.custom-utbah-card .mb-2 {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+}
+
+/* Custom RGB Card Border*/
+.custom-utbah-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: 15px;
+  background: linear-gradient(270deg, red, blue, lime, cyan, magenta, yellow, red);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+  background-size: 400% 400%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: borderAnim 6s linear infinite;
+}
+/* Custom RGB Card Border */
+@keyframes borderAnim {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Border Avatar Custom Styling */
+.custom-border-img {
+  position: absolute;
+  height: 118px;
+  width: 118px;
+  transform: translate(-7%, 5%);
+  border: none !important;
+}
+
+/* 1. Navbar Styling */
+.navbar {
+  opacity: 0;
+  background-color: transparent;
+  transition: all ease 0.5s;
+}
+
+.navbar.scrolled {
+  opacity: 1;
+  background-color: var(--navbar-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.nav-brand {
+  color: var(--bs-body-color);
+  transition: color 0.3s ease;
+}
+
+.navbar .navbar-brand img {
+  height: 35px;
+  width: 35px;
+}
+
+/* 2. Hero Section & Parallax */
+#hero {
+  height: 100vh;
+  background-image: url('../img/hero-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed; /* Simple & effective parallax */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* 3. Struktur Kelas */
+.structure-card,
+.member-card,
+.gallery-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.structure-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.structure-card .card-img-top {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 4px solid var(--border-color);
+}
+
+.foto-siswa-jpg {
+  margin: 1rem auto 0.5rem auto;
+  border: 3px solid var(--border-color);
+  width: 100px;
+  height: 100px;
+}
+
+/* 4. Album Foto */
+.carousel-inner img {
+  filter: brightness(0.9);
+  width: 100%;
+  height: 320px; /* Atur tinggi sesuai kebutuhan */
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.gallery-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.gallery-card img {
+  transition: transform 0.3s ease;
+  width: 100%;
+  height: 220px; /* Atur tinggi sesuai kebutuhan */
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.05);
+}
+
+.gallery-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  color: white;
+  padding: 2rem 1rem 1rem 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-card:hover .gallery-caption {
+  opacity: 1;
+}
+
+/* 5. Coming Soon */
+#coming-soon {
+  background: linear-gradient(45deg, #1f2227, #2c3038);
+  color: #fff;
+}
+.coming-soon-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 15px;
+  padding: 2rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.years {
+  font-size: 250%;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+/* 6. Footer */
+.social-icons a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: background-color 0.2s, color 0.2s;
+}
+.social-icons a:hover {
+  background-color: var(--bs-body-color);
+  color: var(--bs-body-bg);
+}
+
+/* Modal Styling */
+
+.modal-content-picture {
+  background-color: transparent;
+  border: none;
+}
+.modal-body-picture {
+  padding: 0;
+}
+
+#modalImage {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  #hero {
+    background-attachment: scroll; /* Disable fixed parallax on mobile for performance */
+  }
+}
